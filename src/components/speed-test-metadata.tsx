@@ -22,19 +22,12 @@ function statusIcon(state: RunState): Image.ImageLike {
   }
 }
 
-interface SpeedTestMetadataProps {
-  state: RunState;
-  // Labels sample data so it is never mistaken for a real result.
-  preview?: string;
-}
-
-export function SpeedTestMetadata({ state, preview }: SpeedTestMetadataProps) {
+export function SpeedTestMetadata({ state }: { state: RunState }) {
   const { meta, scores, summary } = state;
   const pending = isRunning(state) ? "Pending" : "Unavailable";
 
   return (
     <Detail.Metadata>
-      {preview && <Detail.Metadata.Label title="Preview" text={preview} icon={Icon.Eye} />}
       <Detail.Metadata.Label title="Status" text={describeStatus(state)} icon={statusIcon(state)} />
       <Detail.Metadata.Label title="Latency" text={latencyValue(state, summary.latency)} />
       <Detail.Metadata.Label title="Jitter" text={latencyValue(state, summary.jitter)} />
