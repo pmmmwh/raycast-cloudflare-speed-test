@@ -39,18 +39,20 @@ export function formatPercent(ratio: number): string {
 
 export function formatBytes(bytes: number): string {
   if (bytes >= 1e9) {
-    const gbs = bytes / 1e9;
-    return `${gbs.toFixed(gbs >= 100 ? 0 : 2)} GB`;
+    return `${trimmed(bytes / 1e9)} GB`;
   }
   if (bytes >= 1e6) {
-    const mbs = bytes / 1e6;
-    return `${mbs.toFixed(mbs >= 100 ? 0 : 2)} MB`;
+    return `${trimmed(bytes / 1e6)} MB`;
   }
   if (bytes >= 1e3) {
-    const kbs = bytes / 1e3;
-    return `${kbs.toFixed(kbs >= 100 ? 0 : 2)} kB`;
+    return `${trimmed(bytes / 1e3)} kB`;
   }
   return `${bytes} B`;
+}
+
+// Rounds to two decimals without trailing zeros, so 25 stays "25" rather than "25.00".
+function trimmed(value: number): string {
+  return String(Number(value.toFixed(2)));
 }
 
 export function formatDuration(ms: number): string {

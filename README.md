@@ -9,7 +9,3 @@ A Raycast extension that measures the speed and consistency of your connection t
 ## Data Usage
 
 The test transfers larger files on faster connections. A full run can use up to about 1.3 GB, so take care on metered or mobile connections.
-
-## 🖼️ Screenshots
-
-![Measure Internet Speed](./media/results.png)
