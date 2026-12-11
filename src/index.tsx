@@ -18,12 +18,6 @@ export default function Command() {
   const skippedNotice = test.phase === "finished" ? describeSkipped(test.skipped) : undefined;
 
   useEffect(() => {
-    if (test.error) {
-      showToast({ style: Toast.Style.Failure, title: "Speed Test failed", message: test.error });
-    }
-  }, [test.error]);
-
-  useEffect(() => {
     if (skippedNotice) {
       showToast({ style: Toast.Style.Failure, title: "Some measurements were skipped" });
     }
