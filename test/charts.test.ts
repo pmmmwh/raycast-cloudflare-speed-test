@@ -68,6 +68,12 @@ describe("bandwidthChart", () => {
     assert.equal(svg.match(/Waiting for the first transfer/g)?.length, 2);
   });
 
+  it("stops waiting once the run has ended", () => {
+    const svg = bandwidthChart({ samples: [], summary: {}, ended: true }, LIGHT_THEME);
+    assert.equal(svg.match(/No transfers measured/g)?.length, 2);
+    assert.doesNotMatch(svg, /Waiting/);
+  });
+
   it("draws an area curve per direction with an unlabelled 90th percentile line", () => {
     const svg = bandwidthChart(
       {
@@ -141,6 +147,12 @@ describe("latencyChart", () => {
     assert.equal(svg.match(/>Pending</g)?.length, 3);
     assert.match(svg, />Boxes span the middle half; lines mark the median\. Lower is better\.</);
     assert.match(svg, />Median</);
+  });
+
+  it("marks rows without samples as unavailable once the run has ended", () => {
+    const svg = latencyChart({ latency: emptyLatency, summary: {}, ended: true }, LIGHT_THEME);
+    assert.equal(svg.match(/>Unavailable</g)?.length, 3);
+    assert.doesNotMatch(svg, /Pending/);
   });
 
   it("draws a box per row with samples and keeps outliers inside the chart", () => {

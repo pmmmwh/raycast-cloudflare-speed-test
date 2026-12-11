@@ -98,6 +98,24 @@ describe("runSpeedTest", () => {
     }
   });
 
+  it("does not wait for a stalled latency probe once transfers are done", async () => {
+    const server = await startFakeServer({
+      delayMs: (request) => (request.during ? 5000 : isTransfer(request) ? 600 : 0),
+    });
+    const plan: Measurement[] = [{ type: "download", bytes: 1e3, count: 1 }];
+    try {
+      const startedAt = performance.now();
+      const result = await runSpeedTest({ baseUrl: server.url, packetLoss: null, plan });
+
+      assert.ok(server.requests.some((request) => request.during === "download"));
+      assert.ok(performance.now() - startedAt < 3000);
+      assert.deepEqual(result.skipped, []);
+      assert.notEqual(result.summary.download, undefined);
+    } finally {
+      await server.close();
+    }
+  });
+
   it("reports progress during long transfers, after local buffers have filled", async () => {
     const server = await startFakeServer({
       delayMs: (request) => (isTransfer(request) ? 50 : 0),

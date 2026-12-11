@@ -37,7 +37,7 @@ export function SpeedTestActions({ test, mode, onSwitchMode }: SpeedTestActionsP
         <Action.Push
           title="About These Metrics"
           icon={Icon.QuestionMarkCircle}
-          shortcut={{ modifiers: ["cmd"], key: "i" }}
+          shortcut={{ macOS: { modifiers: ["cmd"], key: "i" }, Windows: { modifiers: ["ctrl"], key: "i" } }}
           target={<MetricsExplainer />}
         />
         <Action.OpenInBrowser title="Open Cloudflare Speed Test" url="https://speed.cloudflare.com" />

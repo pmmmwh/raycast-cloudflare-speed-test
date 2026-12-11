@@ -7,6 +7,10 @@
     "Developer Tools",
     "Productivity"
   ],
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
   "license": "MIT",
   "author": "pmmmwh",
   "scripts": {

@@ -33,10 +33,9 @@ export default function Command() {
 
   return (
     <Detail
-      navigationTitle={modeTitle(mode)}
       isLoading={test.isRunning}
       markdown={buildMarkdown(test, theme, test.frame)}
-      metadata={<SpeedTestMetadata state={test} />}
+      metadata={<SpeedTestMetadata state={test} preview={modeTitle(mode)} />}
       actions={
         <SpeedTestActions test={test} mode={mode} onSwitchMode={environment.isDevelopment ? switchMode : undefined} />
       }
