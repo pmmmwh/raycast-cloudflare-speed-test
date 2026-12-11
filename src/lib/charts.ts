@@ -110,12 +110,11 @@ export function monotonePath(points: Point[]): string {
 export interface BandwidthChartInput {
   samples: BandwidthSample[];
   summary: Summary;
-  live?: LiveTransfer;
-  // Once a run has ended, missing values are unavailable rather than pending.
   ended?: boolean;
+  live?: LiveTransfer;
 }
 
-export function bandwidthChart({ samples, summary, live, ended }: BandwidthChartInput, theme: Theme): string {
+export function bandwidthChart({ samples, summary, ended, live }: BandwidthChartInput, theme: Theme): string {
   const values = [...samples.map((sample) => sample.bps), ...(live ? [live.bps] : [])];
   const maxMbps = niceCeiling(Math.max(1, ...values.map((bps) => bps / 1e6)));
   const defs: string[] = [];

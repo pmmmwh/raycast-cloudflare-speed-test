@@ -55,11 +55,11 @@ export interface SpeedTestResult {
 
 const DEFAULT_BASE_URL = "https://speed.cloudflare.com/";
 const FINISH_REQUEST_DURATION_MS = 1000;
+// A probe still in flight when transfers end may finish, which keeps its connection warm, but may not stall the run.
+const LATE_PROBE_GRACE_MS = 1000;
 const LOADED_LATENCY_START_DELAY_MS = 20;
 const LOADED_LATENCY_THROTTLE_MS = 400;
 const PROGRESS_INTERVAL_MS = 100;
-// A probe still in flight when transfers end may finish, which keeps its connection warm, but may not stall the run.
-const LATE_PROBE_GRACE_MS = 1000;
 // Early readings mostly reflect local buffers filling rather than the link.
 const PROGRESS_MIN_ELAPSED_MS = 300;
 
