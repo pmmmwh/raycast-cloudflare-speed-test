@@ -18,12 +18,6 @@ export default function Command() {
   const skippedNotice = test.phase === "finished" ? describeSkipped(test.skipped) : undefined;
 
   useEffect(() => {
-    if (test.error) {
-      showToast({ style: Toast.Style.Failure, title: "Speed Test failed", message: test.error });
-    }
-  }, [test.error]);
-
-  useEffect(() => {
     if (skippedNotice) {
       showToast({ style: Toast.Style.Failure, title: "Some measurements were skipped" });
     }
@@ -33,10 +27,9 @@ export default function Command() {
 
   return (
     <Detail
-      navigationTitle={modeTitle(mode)}
       isLoading={test.isRunning}
       markdown={buildMarkdown(test, theme, test.frame)}
-      metadata={<SpeedTestMetadata state={test} />}
+      metadata={<SpeedTestMetadata state={test} preview={modeTitle(mode)} />}
       actions={
         <SpeedTestActions test={test} mode={mode} onSwitchMode={environment.isDevelopment ? switchMode : undefined} />
       }

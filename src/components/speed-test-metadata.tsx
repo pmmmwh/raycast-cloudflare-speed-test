@@ -1,6 +1,6 @@
 import { Color, Detail, Icon, type Image } from "@raycast/api";
 import { EXPERIENCE_TITLES, RATING_TITLES, networkName, ratingStars, serverLocation } from "../lib/report";
-import { describeStatus, type RunState } from "../lib/run-state";
+import { describeStatus, isRunning, type RunState } from "../lib/run-state";
 import type { Experience } from "../lib/scores";
 import { latencyValue, packetLossValue } from "../lib/view";
 import { METHODOLOGY_URL } from "./metrics-explainer";
@@ -22,12 +22,19 @@ function statusIcon(state: RunState): Image.ImageLike {
   }
 }
 
-export function SpeedTestMetadata({ state }: { state: RunState }) {
-  const { meta, phase, scores, summary } = state;
-  const pending = phase === "failed" ? "Unavailable" : "Pending";
+interface SpeedTestMetadataProps {
+  state: RunState;
+  // Labels sample data so it is never mistaken for a real result.
+  preview?: string;
+}
+
+export function SpeedTestMetadata({ state, preview }: SpeedTestMetadataProps) {
+  const { meta, scores, summary } = state;
+  const pending = isRunning(state) ? "Pending" : "Unavailable";
 
   return (
     <Detail.Metadata>
+      {preview && <Detail.Metadata.Label title="Preview" text={preview} icon={Icon.Eye} />}
       <Detail.Metadata.Label title="Status" text={describeStatus(state)} icon={statusIcon(state)} />
       <Detail.Metadata.Label title="Latency" text={latencyValue(state, summary.latency)} />
       <Detail.Metadata.Label title="Jitter" text={latencyValue(state, summary.jitter)} />

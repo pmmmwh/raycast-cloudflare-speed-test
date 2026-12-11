@@ -43,6 +43,11 @@ describe("bandwidthHeading", () => {
       "## ↓ Unavailable | ↑ Unavailable",
     );
   });
+
+  it("marks missing results as unavailable once finished", () => {
+    const state = finished({ summary: { download: 136e6 } });
+    assert.equal(plain(bandwidthHeading(state)), "## ↓ 136 Mbps | ↑ Unavailable");
+  });
 });
 
 describe("latencyValue", () => {
@@ -50,6 +55,7 @@ describe("latencyValue", () => {
     assert.equal(latencyValue(initialRunState(), undefined), "Measuring");
     assert.equal(latencyValue({ ...initialRunState(), phase: "download" }, undefined), "Pending");
     assert.equal(latencyValue(finished(), 4.8), "4.8 ms");
+    assert.equal(latencyValue(finished(), undefined), "Unavailable");
   });
 });
 
