@@ -13,10 +13,10 @@ export function speedQuantity(bps: number | undefined): Quantity | undefined {
   }
   if (bps >= 1e6) {
     const mbps = bps / 1e6;
-    return { value: mbps.toFixed(mbps >= 100 ? 0 : 1), unit: "Mbps" };
+    return { value: mbps.toFixed(mbps >= 100 ? 0 : 2), unit: "Mbps" };
   }
   const kbps = bps / 1e3;
-  return { value: kbps.toFixed(kbps >= 100 ? 0 : 1), unit: "Kbps" };
+  return { value: kbps.toFixed(kbps >= 100 ? 0 : 2), unit: "Kbps" };
 }
 
 export function latencyQuantity(ms: number | undefined): Quantity | undefined {
