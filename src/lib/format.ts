@@ -9,14 +9,14 @@ export function speedQuantity(bps: number | undefined): Quantity | undefined {
   }
   if (bps >= 1e9) {
     const gbps = bps / 1e9;
-    return { value: gbps.toFixed(gbps >= 100 ? 0 : 1), unit: "Gbps" };
+    return { value: gbps.toFixed(gbps >= 100 ? 0 : 2), unit: "Gbps" };
   }
   if (bps >= 1e6) {
     const mbps = bps / 1e6;
-    return { value: mbps.toFixed(mbps >= 100 ? 0 : 1), unit: "Mbps" };
+    return { value: mbps.toFixed(mbps >= 100 ? 0 : 2), unit: "Mbps" };
   }
   const kbps = bps / 1e3;
-  return { value: kbps.toFixed(kbps >= 100 ? 0 : 1), unit: "Kbps" };
+  return { value: kbps.toFixed(kbps >= 100 ? 0 : 2), unit: "Kbps" };
 }
 
 export function latencyQuantity(ms: number | undefined): Quantity | undefined {
@@ -38,7 +38,19 @@ export function formatPercent(ratio: number): string {
 }
 
 export function formatBytes(bytes: number): string {
-  return bytes >= 1e6 ? `${bytes / 1e6} MB` : `${bytes / 1e3} kB`;
+  if (bytes >= 1e9) {
+    const gbs = bytes / 1e9;
+    return `${gbs.toFixed(gbs >= 100 ? 0 : 2)} GB`;
+  }
+  if (bytes >= 1e6) {
+    const mbs = bytes / 1e6;
+    return `${mbs.toFixed(mbs >= 100 ? 0 : 2)} MB`;
+  }
+  if (bytes >= 1e3) {
+    const kbs = bytes / 1e3;
+    return `${kbs.toFixed(kbs >= 100 ? 0 : 2)} kB`;
+  }
+  return `${bytes} B`;
 }
 
 export function formatDuration(ms: number): string {

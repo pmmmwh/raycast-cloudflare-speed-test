@@ -36,6 +36,7 @@ describe("formatBytes", () => {
   it("uses kB below a megabyte and MB from there", () => {
     assert.equal(formatBytes(1e5), "100 kB");
     assert.equal(formatBytes(25e6), "25 MB");
+    assert.equal(formatBytes(50e9), "55 GB");
   });
 });
 
